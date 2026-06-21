@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Obsidian (NotesAI vault) — ignore user-specific UI state, keep config + plugins
+NotesAI/.obsidian/workspace.json
+NotesAI/.obsidian/workspace-mobile.json
+NotesAI/.obsidian/cache
+NotesAI/.trash/
