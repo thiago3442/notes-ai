@@ -9,6 +9,10 @@ argument-hint: <TASK-ID> <novo-status> [comentário]
    comentário opcional.
 2. Localize `AIOS/20-Tasks/<TASK-ID>.md`.
 3. Atualize frontmatter `status`.
-4. Adicione entry em seção "Atividade" com timestamp + status + comentário.
-5. Se status=done: registre data de conclusão em frontmatter.
-6. Reporte: task atualizada + link.
+4. **Sincronize a linha canônica `## Task`** (rastreada pelo plugin Tasks):
+   - status = `done`     → marque `- [x]` e acrescente `✅ <hoje>` no fim da linha.
+   - status = `cancelled`→ marque `- [x]` e acrescente `❌ <hoje>` (cancelada).
+   - qualquer outro      → garanta `- [ ]` e remova um `✅`/`❌` se existir.
+5. Adicione entry em seção "Atividade" com timestamp + status + comentário.
+6. Se status=done: registre data de conclusão em frontmatter.
+7. Reporte: task atualizada + link.

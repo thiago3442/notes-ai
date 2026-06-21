@@ -8,7 +8,7 @@ target_end: null
 sponsor: "[[10-Memory/People/Carlos-Nobre]]"
 stakeholders: ["[[10-Memory/People/Slava-Bukatin]]", "[[10-Memory/People/Erhan]]", "[[10-Memory/People/Sonia]]"]
 team: ["[[10-Memory/People/Otavio-Reis]]", "[[10-Memory/People/Soumya-Mukherjee]]"]
-topics: []
+topics: ["[[10-Memory/Topics/Databricks-RLS-Unity-Catalog]]", "[[10-Memory/Topics/Databricks-Genie]]"]
 strategic_filter_score:
   scales_globally: yes
   reduces_ftes: partial

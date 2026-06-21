@@ -25,7 +25,10 @@ socrático** antes de qualquer mutação de memória.
 2. **Instale e habilite os plugins da comunidade** (Settings → Community plugins):
    - **Dataview** — necessário para os dashboards em `AIOS/90-Dashboards/`.
    - **Templater** — para usar os modelos em `_templates/`.
-   - *(Opcional)* **Tasks** — gestão de checkboxes.
+   - **Tasks** (`obsidian-tasks-plugin`) — necessário para o
+     [Task Board](AIOS/90-Dashboards/Task-Board.md) consolidado (checkboxes
+     clicáveis). Já está pré-listado em `community-plugins.json`; instale-o pelo
+     navegador de Community plugins para ativá-lo.
    - Sem esses plugins os arquivos existem mas dashboards/templates ficam inertes.
 3. **Operação:** rode o Claude Code **de dentro desta pasta**:
    ```bash
@@ -47,6 +50,26 @@ socrático** antes de qualquer mutação de memória.
 | **Sob demanda** | `/self-enhance [foco]` | Ciclo dialético manual |
 | **Sob demanda** | `/promote-to-topic <conceito>` | Novo topic Zettelkasten |
 | **Sob demanda** | `/task-status <TASK-ID> <status> [comentário]` | Task atualizada |
+
+---
+
+## Task Board (visão consolidada de tasks)
+
+Página única para o fim do dia: [`AIOS/90-Dashboards/Task-Board.md`](AIOS/90-Dashboards/Task-Board.md).
+Abra-a (recomendado: marque como bookmark), veja **todas as tasks em aberto
+agrupadas pelo dia de origem**, cada uma em uma frase, com a **reunião de origem**
+("via …") e o link para a task completa.
+
+- **Marcar como concluída:** clique no checkbox direto no board. O plugin Tasks
+  grava `- [x] … ✅ <data>` no arquivo da task. (O checkbox é a fonte de verdade
+  do "done"; os dashboards Dataview e o `status` no frontmatter se reconciliam no
+  próximo `/process-daily` ou via `/task-status`.)
+- **Aprofundar uma task:** clique no ícone de link (🔗) ao lado do item.
+- **Ver a origem:** clique em **"via [reunião]"** para abrir a meeting note.
+
+Cada item do board vem do bloco `## Task` de um arquivo em `AIOS/20-Tasks/`
+(uma linha de checkbox por task). O board é alimentado automaticamente sempre que
+o `/process-daily` cria novas tasks a partir das daily notes.
 
 ---
 

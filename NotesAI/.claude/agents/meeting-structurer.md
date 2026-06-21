@@ -19,7 +19,10 @@ tools: Read, Write, Glob, Grep
    c. Estruture discussão em bullets, preservando atribuições
    d. Separe DECISÕES das DISCUSSÕES (decisões = "decidimos", "ficou
       decidido", "vamos com X")
-   e. Identifique action items embarcados → invoque task-extractor para criar
+   e. Identifique action items embarcados → invoque task-extractor para criar.
+      PASSE o link desta reunião (`[[30-Meetings/YYYY-MM-DD-<slug>]]`) para que
+      as tasks geradas tenham `meeting:` preenchido e a origem ("via <Reunião>")
+      correta na linha canônica `## Task`.
    f. Crie wiki-links para todos os attendees
 3. Salve em `AIOS/30-Meetings/YYYY-MM-DD-<slug>.md`
 

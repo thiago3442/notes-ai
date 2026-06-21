@@ -26,6 +26,23 @@ conhecimento dele — opera por princípios estritos, não por inferência ad-ho
   (ex.: `[[10-Memory/People/Carlos-Nobre]]`, `[[20-Tasks/TASK-...]]`,
   `[[Daily-Inputs/YYYY-MM-DD]]`). O Obsidian resolve por sufixo de caminho.
 
+## Tasks: campo `meeting`, linha canônica e board
+- Toda task tem o campo frontmatter `meeting:` — `[[30-Meetings/<slug>]]` se
+  nasceu de uma reunião, ou `null` se veio direto da daily.
+- Toda task tem um bloco `## Task` (logo após o frontmatter) com EXATAMENTE uma
+  linha de checkbox rastreada pelo plugin **Tasks**:
+  `- [ ] <title> · via <origem> <prio?> ➕ <created>[ 📅 <due>]`
+  - origem = `[[30-Meetings/<slug>|<Reunião>]]` ou, se não veio de reunião,
+    `[[40-Daily-Synthesis/<created>|síntese <created>]]` (síntese é durável; inputs são efêmeros).
+  - prioridade: 🔺 critical · ⏫ high · (sem ícone) medium · 🔽 low.
+  - signifiers (➕/📅/🔺…) ficam no FIM da linha.
+- O board consolidado é [[90-Dashboards/Task-Board]] (queries do plugin Tasks,
+  escopadas por `path includes AIOS/20-Tasks/` + `heading includes Task`).
+- **Fonte de verdade do "done"** = o checkbox `- [x]`. O frontmatter `status`
+  guarda os estados ricos (in-progress/blocked/cancelled) e é reconciliado pelo
+  `/task-status` e por um passo do `/process-daily`. Nunca deixe os dois
+  divergentes ao editar via comando.
+
 ## Stakeholders-chave (sempre criar People stub se referenciados)
 Carlos Nobre, Maycon Pimentel, Sônia, Slava Bukatin, Erhan,
 Otávio Reis, Soumya Mukherjee.

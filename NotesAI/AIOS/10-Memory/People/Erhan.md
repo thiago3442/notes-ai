@@ -7,7 +7,7 @@ org: "AB InBev / Ambev (GHQ)"
 relationship: external
 hierarchy_position: external
 interaction_frequency: weekly
-last_interaction: null
+last_interaction: 2026-06-18
 created: 2026-06-21
 tags: [person, stakeholder, uat]
 ---
@@ -26,3 +26,7 @@ GHQ business stakeholder e responsável principal por UAT. Comunicação preferi
 
 ## Histórico
 - 2026-06-21: Stub criado a partir de [[00-Identity/Hierarchy]].
+- 2026-06-18: Corporate Tech Weekly
+  ([[30-Meetings/2026-06-18-corporate-tech-weekly]]) — pedido de ajuda para
+  definir red flags de compliance; vai testar o agente de Policy
+  Interpretation ([[20-Tasks/TASK-20260618-004]]).

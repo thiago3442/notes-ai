@@ -12,8 +12,14 @@ project: "[[Projeto]]"
 topics: ["[[Topic1]]", "[[Topic2]]"]
 people: ["[[Pessoa1]]"]
 source: "[[Daily-Inputs/YYYY-MM-DD]]"
+meeting: "[[30-Meetings/YYYY-MM-DD-<slug>]]"   # ou null se veio direto da daily
 tags: [task, <projeto-tag>, <area-tag>]
 ---
+
+## Task
+<!-- Linha canônica rastreada pelo plugin Tasks (não remover o heading "## Task").
+     Prioridade: critical=🔺 high=⏫ medium=(nenhum) low=🔽 · ➕=created · 📅=due -->
+- [ ] <imperativo curto> · via [[30-Meetings/YYYY-MM-DD-<slug>|<Reunião>]] ➕ YYYY-MM-DD
 
 ## Contexto
 <2-4 linhas: por que essa task existe>

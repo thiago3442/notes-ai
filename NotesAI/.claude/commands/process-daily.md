@@ -11,6 +11,13 @@ argument-hint: "[YYYY-MM-DD] (default: hoje)"
 1. Determine data: $ARGUMENTS ou hoje.
 2. Leia `Daily-Inputs/<data>.md`. Se não existe, aborte com mensagem clara.
 
+2b. **Reconcile checkbox ⇄ status** (o board é a fonte de verdade para "done"):
+   Para cada task em `AIOS/20-Tasks/` cuja linha canônica `## Task` esteja
+   marcada (`- [x]`) mas o frontmatter ainda diga `status: todo|in-progress|blocked`,
+   atualize `status: done` (e registre data). Inversamente, se foi desmarcada e
+   o status era `done`, volte para `todo`. Isso mantém os dashboards Dataview
+   (Active-Tasks, This-Week, weekly-review) coerentes com o que você marcou.
+
 3. **Fase 1 — Confronto** (PRIMEIRO):
    Invoque @contradiction-detector com a daily input.
    Se confrontos forem apresentados, PAUSE e aguarde input do owner.

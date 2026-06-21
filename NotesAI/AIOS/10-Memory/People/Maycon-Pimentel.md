@@ -7,7 +7,7 @@ org: "AB InBev / Ambev"
 relationship: hierarchy
 hierarchy_position: above
 interaction_frequency: weekly
-last_interaction: null
+last_interaction: 2026-06-20
 created: 2026-06-21
 tags: [person, leadership]
 ---
@@ -26,3 +26,5 @@ Director e gestor direto do Thiago. 1:1s semanais.
 
 ## Histórico
 - 2026-06-21: Stub criado a partir de [[00-Identity/Hierarchy]].
+- 2026-06-20: 1:1 semanal ([[30-Meetings/2026-06-20-maycon-1on1]]) — pressão
+  de Erhan/GHQ por UAT; decisão de priorizar RLS antes de features.
