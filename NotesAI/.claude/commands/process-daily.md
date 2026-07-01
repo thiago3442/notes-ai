@@ -35,7 +35,13 @@ argument-hint: "[YYYY-MM-DD] (default: hoje)"
    Gere `AIOS/40-Daily-Synthesis/<data>.md` conforme §5.6 com:
    - Resumo executivo (3-5 linhas)
    - Links para tudo criado
-   - Carry-overs do dia anterior (tasks não-done de Daily-Synthesis anterior)
+   - Carry-overs do dia anterior (tasks não-done de Daily-Synthesis anterior);
+     tasks estagnadas >12 dias devem aparecer num bloco:
+     ```
+     > [!warning] Estagnadas (12+ dias)
+     > Resolver ou cancelar — acúmulo sinaliza priorização errada.
+     - [[20-Tasks/TASK-...]]
+     ```
    - Identity changes (lista de changelog entries do ciclo)
 
 7. **Reporte final**:

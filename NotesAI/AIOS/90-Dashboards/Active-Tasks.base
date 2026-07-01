@@ -1,0 +1,97 @@
+{
+  "filters": {
+    "where": {
+      "operator": "and",
+      "conditions": [
+        {
+          "type": "property",
+          "property": "type",
+          "operator": "equals",
+          "value": "task"
+        },
+        {
+          "operator": "not",
+          "condition": {
+            "type": "property",
+            "property": "status",
+            "operator": "in",
+            "value": ["done", "cancelled"]
+          }
+        }
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "critical",
+      "name": "🔴 Críticas",
+      "type": "cards",
+      "filters": {
+        "where": {
+          "type": "property",
+          "property": "priority",
+          "operator": "equals",
+          "value": "critical"
+        }
+      },
+      "order": [
+        { "property": "due", "direction": "asc", "nulls": "last" }
+      ],
+      "card": {
+        "title": "title",
+        "properties": ["project", "due", "people"],
+        "formula": {
+          "label": "Urgência",
+          "expression": "IF(IS_EMPTY(due), \"Sem prazo\", IF(date(due) < TODAY(), CONCAT(\"🔥 Vencida há \", DATE_DIFF(TODAY(), date(due), \"days\"), \"d\"), IF(date(due) = TODAY(), \"📅 Vence hoje\", CONCAT(\"⏳ \", DATE_DIFF(date(due), TODAY(), \"days\"), \"d restantes\"))))"
+        }
+      }
+    },
+    {
+      "id": "by-project",
+      "name": "Por projeto",
+      "type": "table",
+      "groupBy": "project",
+      "order": [
+        { "property": "priority", "direction": "desc" },
+        { "property": "due", "direction": "asc", "nulls": "last" }
+      ],
+      "columns": [
+        { "property": "title", "label": "Task" },
+        { "property": "status", "label": "Status" },
+        { "property": "priority", "label": "Prioridade" },
+        { "property": "due", "label": "Due" },
+        { "property": "people", "label": "Pessoas" },
+        {
+          "formula": "IF(IS_EMPTY(due), \"\", IF(date(due) < TODAY(), CONCAT(\"🔥 \", DATE_DIFF(TODAY(), date(due), \"days\"), \"d\"), \"\"))",
+          "label": "Overdue"
+        }
+      ]
+    },
+    {
+      "id": "blocked",
+      "name": "🚧 Bloqueadas",
+      "type": "table",
+      "filters": {
+        "where": {
+          "type": "property",
+          "property": "status",
+          "operator": "equals",
+          "value": "blocked"
+        }
+      },
+      "order": [
+        { "property": "created", "direction": "asc" }
+      ],
+      "columns": [
+        { "property": "title", "label": "Task" },
+        { "property": "priority", "label": "Prioridade" },
+        { "property": "created", "label": "Criada em" },
+        {
+          "formula": "CONCAT(\"Bloq. há \", DATE_DIFF(TODAY(), date(created), \"days\"), \"d\")",
+          "label": "Tempo bloqueada"
+        },
+        { "property": "people", "label": "Responsável" }
+      ]
+    }
+  ]
+}

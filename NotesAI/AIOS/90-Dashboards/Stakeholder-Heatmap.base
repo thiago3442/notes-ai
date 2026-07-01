@@ -1,0 +1,86 @@
+{
+  "filters": {
+    "where": {
+      "type": "property",
+      "property": "type",
+      "operator": "equals",
+      "value": "person"
+    }
+  },
+  "views": [
+    {
+      "id": "all-stakeholders",
+      "name": "Todos os stakeholders",
+      "type": "table",
+      "order": [
+        { "property": "hierarchy_position", "direction": "asc" },
+        { "property": "last_interaction", "direction": "asc", "nulls": "first" }
+      ],
+      "columns": [
+        { "property": "file.name", "label": "Nome" },
+        { "property": "role", "label": "Role" },
+        { "property": "hierarchy_position", "label": "Hierarquia" },
+        { "property": "interaction_frequency", "label": "Frequência" },
+        { "property": "last_interaction", "label": "Último contato" },
+        {
+          "formula": "IF(IS_EMPTY(last_interaction), \"Nunca\", CONCAT(DATE_DIFF(TODAY(), last_interaction, \"days\"), \"d atrás\"))",
+          "label": "Dias sem contato"
+        }
+      ]
+    },
+    {
+      "id": "needs-attention",
+      "name": "⚠️ Acima sem contato",
+      "type": "cards",
+      "filters": {
+        "where": {
+          "operator": "and",
+          "conditions": [
+            {
+              "type": "property",
+              "property": "hierarchy_position",
+              "operator": "equals",
+              "value": "above"
+            },
+            {
+              "operator": "or",
+              "conditions": [
+                {
+                  "type": "property",
+                  "property": "last_interaction",
+                  "operator": "isEmpty"
+                },
+                {
+                  "type": "property",
+                  "property": "last_interaction",
+                  "operator": "before",
+                  "value": { "offset": -14, "unit": "days" }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "order": [
+        { "property": "last_interaction", "direction": "asc", "nulls": "first" }
+      ],
+      "card": {
+        "title": "file.name",
+        "properties": ["role", "last_interaction"],
+        "formula": {
+          "label": "Status",
+          "expression": "IF(IS_EMPTY(last_interaction), \"🔴 Nunca contatado\", CONCAT(\"⚠️ \", DATE_DIFF(TODAY(), last_interaction, \"days\"), \"d sem contato\"))"
+        }
+      }
+    },
+    {
+      "id": "by-frequency",
+      "name": "Por frequência",
+      "type": "list",
+      "groupBy": "interaction_frequency",
+      "order": [
+        { "property": "file.name", "direction": "asc" }
+      ]
+    }
+  ]
+}

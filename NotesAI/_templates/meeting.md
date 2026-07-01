@@ -5,9 +5,9 @@ title: "<título>"
 date: YYYY-MM-DD
 time: "HH:MM"             # ou null
 duration_min: null        # ou <int>
-attendees: ["[[Pessoa1]]", "[[Pessoa2]]"]
-project: "[[Projeto]]"    # ou null
-topics: ["[[Topic1]]"]
+participants: ["[[10-Memory/People/Pessoa1]]", "[[10-Memory/People/Pessoa2]]"]
+project: "[[10-Memory/Projects/Projeto]]"    # ou null
+topics: ["[[10-Memory/Topics/Topic1]]"]
 decisions: 0
 action_items: 0
 tags: [meeting, <tipo>]
@@ -19,11 +19,14 @@ tags: [meeting, <tipo>]
 ## Discussão
 <bullets estruturados, com atribuição quando relevante>
 
-## Decisões
+> [!decision] Decisões
 - <decisão 1>
 
-## Action items
-- [[TASK-YYYYMMDD-NNN]] — <descrição curta>
+> [!warning] Bloqueios / riscos levantados
+- <opcional — remova a seção se não houver>
 
-## Quotes notáveis
+## Action items
+- [[20-Tasks/TASK-YYYYMMDD-NNN]] — <descrição curta>
+
+> [!quote] Quotes notáveis
 > "..." — <pessoa>

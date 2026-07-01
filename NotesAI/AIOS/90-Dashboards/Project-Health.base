@@ -1,0 +1,80 @@
+{
+  "filters": {
+    "where": {
+      "operator": "and",
+      "conditions": [
+        {
+          "type": "property",
+          "property": "type",
+          "operator": "equals",
+          "value": "project"
+        },
+        {
+          "type": "property",
+          "property": "status",
+          "operator": "equals",
+          "value": "active"
+        }
+      ]
+    }
+  },
+  "views": [
+    {
+      "id": "health-cards",
+      "name": "Health por projeto",
+      "type": "cards",
+      "order": [
+        { "formula": "health_score", "direction": "asc" }
+      ],
+      "card": {
+        "title": "title",
+        "properties": ["sponsor", "target_end"],
+        "formulas": [
+          {
+            "id": "health_score",
+            "label": "Saúde",
+            "expression": "IF(OR(COUNT_WHERE(BACKLINKS(), type=\"task\" AND NOT(status IN [\"done\",\"cancelled\"]) AND status=\"blocked\") > 2, IS_EMPTY(MAX_WHERE(BACKLINKS(), type=\"meeting\", date)) OR DATE_DIFF(TODAY(), MAX_WHERE(BACKLINKS(), type=\"meeting\", date), \"days\") > 14), \"⚠️ Atenção\", \"✅ OK\")"
+          },
+          {
+            "label": "Tasks abertas",
+            "expression": "COUNT_WHERE(BACKLINKS(), type=\"task\" AND NOT(status IN [\"done\",\"cancelled\"]))"
+          },
+          {
+            "label": "Bloqueadas",
+            "expression": "COUNT_WHERE(BACKLINKS(), type=\"task\" AND status=\"blocked\")"
+          },
+          {
+            "label": "Última reunião",
+            "expression": "IF(IS_EMPTY(MAX_WHERE(BACKLINKS(), type=\"meeting\", date)), \"Nenhuma\", CONCAT(DATE_DIFF(TODAY(), MAX_WHERE(BACKLINKS(), type=\"meeting\", date), \"days\"), \"d atrás\"))"
+          }
+        ]
+      }
+    },
+    {
+      "id": "project-table",
+      "name": "Tabela de projetos",
+      "type": "table",
+      "columns": [
+        { "property": "title", "label": "Projeto" },
+        { "property": "sponsor", "label": "Sponsor" },
+        { "property": "target_end", "label": "Target end" },
+        {
+          "formula": "COUNT_WHERE(BACKLINKS(), type=\"task\" AND NOT(status IN [\"done\",\"cancelled\"]))",
+          "label": "Tasks abertas"
+        },
+        {
+          "formula": "COUNT_WHERE(BACKLINKS(), type=\"task\" AND status=\"blocked\")",
+          "label": "Bloqueadas"
+        },
+        {
+          "formula": "IF(IS_EMPTY(MAX_WHERE(BACKLINKS(), type=\"meeting\", date)), \"Nenhuma\", MAX_WHERE(BACKLINKS(), type=\"meeting\", date))",
+          "label": "Última reunião"
+        },
+        {
+          "formula": "IF(OR(COUNT_WHERE(BACKLINKS(), type=\"task\" AND status=\"blocked\") > 2, IS_EMPTY(MAX_WHERE(BACKLINKS(), type=\"meeting\", date)) OR DATE_DIFF(TODAY(), MAX_WHERE(BACKLINKS(), type=\"meeting\", date), \"days\") > 14), \"⚠️ Atenção\", \"✅ OK\")",
+          "label": "Saúde"
+        }
+      ]
+    }
+  ]
+}
