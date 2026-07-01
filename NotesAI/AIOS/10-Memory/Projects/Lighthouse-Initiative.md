@@ -6,7 +6,7 @@ status: active
 start: 2026-06-21
 target_end: null
 sponsor: "[[10-Memory/People/Carlos-Nobre]]"
-stakeholders: []
+stakeholders: ["[[10-Memory/People/Erhan]]"]
 team: []
 topics: []
 strategic_filter_score:

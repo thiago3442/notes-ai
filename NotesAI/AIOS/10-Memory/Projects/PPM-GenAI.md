@@ -6,9 +6,9 @@ status: active
 start: 2026-06-21
 target_end: null
 sponsor: "[[10-Memory/People/Carlos-Nobre]]"
-stakeholders: []
-team: []
-topics: []
+stakeholders: ["[[10-Memory/People/Slava-Bukatin]]"]
+team: ["[[10-Memory/People/Ana-Julia]]"]
+topics: ["[[10-Memory/Topics/Policy-Interpreter-Agent]]", "[[10-Memory/Topics/PPM-Product-Org-Structure]]"]
 strategic_filter_score:
   scales_globally: yes
   reduces_ftes: yes

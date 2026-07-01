@@ -29,3 +29,4 @@ cases).
 - 2026-06-18: Touchpoint NAZ
   ([[30-Meetings/2026-06-18-carolyn-naz-touchpoint]]) — discussão sobre
   Athena Experimentation.
+- 2026-06-25: Owner conectou-se a Carolyn para levantar use cases de Genie (NAZ FP&A); [[10-Memory/People/Jason]] foi o único respondente, trazendo o template Tax/Package Owner para T&M. Próximo passo: [[20-Tasks/TASK-20260625-004]] (definir template de documentação de use cases por zona).

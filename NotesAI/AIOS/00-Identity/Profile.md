@@ -10,7 +10,7 @@ review_cadence: monthly
 
 ## Quem
 - **Nome**: Thiago Amorim
-- **Idade**: 30
+- **Idade**: 31
 - **Cidade**: São Paulo, Brasil
 - **Cargo**: Senior Manager, Finance Transformation & TechFinance
 - **Empresa**: [[00-Identity/Organization|AB InBev / Ambev]]

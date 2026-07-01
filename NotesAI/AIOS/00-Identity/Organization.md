@@ -16,7 +16,7 @@ review_cadence: quarterly
 
 ## Metodologias e frameworks centrais
 - **ZBB (Zero-Based Budgeting)** — metodologia central de gestão financeira
-- **PPM** (Project Portfolio Management)
+- **PPM** (Planning Performance Manager)
 - **FP&A operating model** — planejamento e análise financeira
 
 ## Stack tecnológico

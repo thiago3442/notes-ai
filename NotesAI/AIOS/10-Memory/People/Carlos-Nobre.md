@@ -26,3 +26,4 @@ VP FP&A e sponsor executivo. Comunicação preferida: estratégico-conciso.
 
 ## Histórico
 - 2026-06-21: Stub criado a partir de [[00-Identity/Hierarchy]].
+- 2026-06-25: Update semanal (deck) em preparação para semana de 2026-06-29 — ver [[20-Tasks/TASK-20260625-002]].

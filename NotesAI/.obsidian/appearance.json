@@ -1,3 +1,5 @@
 {
-  "accentColor": "#3d3af8"
+  "accentColor": "#3d3af8",
+  "cssTheme": "Obuntu",
+  "theme": "obsidian"
 }

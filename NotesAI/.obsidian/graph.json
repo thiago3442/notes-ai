@@ -5,18 +5,40 @@
   "showAttachments": false,
   "hideUnresolved": false,
   "showOrphans": true,
-  "collapse-color-groups": true,
-  "colorGroups": [],
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:ZBB",
+      "color": {
+        "a": 1,
+        "rgb": 11986187
+      }
+    },
+    {
+      "query": "section:(AIOS/10-Memory/People)",
+      "color": {
+        "a": 1,
+        "rgb": 2939880
+      }
+    },
+    {
+      "query": "section:(AIOS/10-Memory/Genie)",
+      "color": {
+        "a": 1,
+        "rgb": 16461300
+      }
+    }
+  ],
   "collapse-display": true,
   "showArrow": false,
   "textFadeMultiplier": 0,
   "nodeSizeMultiplier": 1,
   "lineSizeMultiplier": 1,
-  "collapse-forces": true,
+  "collapse-forces": false,
   "centerStrength": 0.518713248970312,
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 1,
+  "scale": 1.0122688608877473,
   "close": true
 }
